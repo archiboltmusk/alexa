@@ -18,14 +18,14 @@ function createWindow() {
     }
   });
 
-  mainWindow.loadURL(`http://localhost:${PORT}`);
+  mainWindow.loadURL(`http://127.0.0.1:${PORT}`);
   mainWindow.on('closed', () => {
     mainWindow = null;
   });
 }
 
 app.whenReady().then(() => {
-  server = expressApp.listen(PORT, () => {
+  server = expressApp.listen(PORT, '127.0.0.1', () => {
     createWindow();
   });
 
