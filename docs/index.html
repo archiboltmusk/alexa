@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JARVIS Productivity Hub — Cross-Device AI for Mac, iOS & Alexa</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card: rgba(28, 28, 30, 0.8);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f5f7;
+      --muted: #a1a1a6;
+      --accent: #0a84ff;
+      --accent-hover: #409cff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0%, #000000 60%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 4rem 1.5rem; }
+    .hero { text-align: center; padding: 3rem 0 4rem; }
+    .pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(10, 132, 255, 0.14);
+      border: 1px solid rgba(10, 132, 255, 0.3);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 2rem;
+    }
+    .cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.3); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.6rem;
+      backdrop-filter: blur(20px);
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.95rem; color: var(--muted); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <span class="pill">v2.0.0 — Cross-Device JARVIS</span>
+      <h1>Your Personal JARVIS.<br/>Zero Cloud Fees.</h1>
+      <p>
+        Connect your Mac, iPhone, iPad, Apple Watch, and Amazon Alexa into one private,
+        voice-first productivity & problem-solving hub powered by local Ollama AI.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/archiboltmusk/alexa/releases/tag/v2.0.0">Download v2.0.0</a>
+        <a class="btn btn-secondary" href="https://github.com/archiboltmusk/alexa">View on GitHub</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>100% Free Local AI</h3>
+        <p>Powered by Ollama (Llama 3.2) on your Mac—sub-second responses with zero API bills and complete privacy.</p>
+      </div>
+      <div class="card">
+        <h3>Apple & Alexa Ecosystem</h3>
+        <p>Native macOS Electron app, installable iPhone/iPad PWA, Apple Watch Shortcuts, and Alexa Skill integration.</p>
+      </div>
+      <div class="card">
+        <h3>Iron-Man Problem Solving</h3>
+        <p>Ask any question and get a structured Diagnosis, Actionable Plan, and Immediate Next Step.</p>
+      </div>
+      <div class="card">
+        <h3>macOS System Control</h3>
+        <p>Open apps, mute/unmute audio, trigger morning briefings, and send native notifications by voice.</p>
+      </div>
+      <div class="card">
+        <h3>Weather-Aware Routines</h3>
+        <p>Automatically finds the warmest hour of the day for your bath or workout using live local forecasts.</p>
+      </div>
+      <div class="card">
+        <h3>Tasks & Notes Synced</h3>
+        <p>Capture tasks and notes from any device—your Mac, phone, or Echo—synced in real time.</p>
+      </div>
+    </section>
+
+    <footer>
+      Built with Node.js, Electron, ASK SDK, and Ollama ·
+      <a href="https://github.com/archiboltmusk/alexa">github.com/archiboltmusk/alexa</a>
+    </footer>
+  </div>
+</body>
+</html>
