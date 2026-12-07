@@ -1,0 +1,9 @@
+{
+  "name": "JARVIS Productivity Hub",
+  "short_name": "JARVIS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1c1c1e",
+  "theme_color": "#007aff",
+  "description": "Cross-device JARVIS AI assistant for Mac, iPhone, iPad, Apple Watch, and Alexa."
+}

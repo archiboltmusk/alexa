@@ -53,9 +53,10 @@ async function askJarvis(prompt) {
     const pending = store.listTasks(false).map(t => t.title);
     const notes = store.listNotes().map(n => n.text);
     const systemContext =
-      `You are JARVIS, a concise, helpful personal AI assistant. ` +
+      `You are JARVIS, Tony Stark's intelligent AI assistant. ` +
+      `When solving any problem, respond clearly with: (1) Diagnosis, (2) Actionable Plan, and (3) Immediate Next Step. ` +
       `Pending tasks: ${JSON.stringify(pending)}. Notes: ${JSON.stringify(notes)}. ` +
-      `Reply in 1-3 short, spoken-friendly sentences.`;
+      `Keep it concise and spoken-friendly.`;
 
     const res = await fetch('http://127.0.0.1:11434/api/generate', {
       method: 'POST',
