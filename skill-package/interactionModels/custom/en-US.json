@@ -1,0 +1,88 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "productivity hub",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AddTaskIntent",
+          "slots": [
+            {
+              "name": "taskName",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "add task {taskName}",
+            "add a task {taskName}",
+            "create task {taskName}",
+            "remind me to {taskName}"
+          ]
+        },
+        {
+          "name": "ListTasksIntent",
+          "slots": [],
+          "samples": [
+            "list my tasks",
+            "what are my tasks",
+            "read my tasks",
+            "show my tasks"
+          ]
+        },
+        {
+          "name": "CompleteTaskIntent",
+          "slots": [
+            {
+              "name": "taskName",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "complete task {taskName}",
+            "finish task {taskName}",
+            "mark {taskName} as done",
+            "mark {taskName} complete"
+          ]
+        },
+        {
+          "name": "AddNoteIntent",
+          "slots": [
+            {
+              "name": "noteText",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "take a note {noteText}",
+            "add a note {noteText}",
+            "save note {noteText}"
+          ]
+        },
+        {
+          "name": "ListNotesIntent",
+          "slots": [],
+          "samples": [
+            "read my notes",
+            "list my notes",
+            "what are my notes"
+          ]
+        }
+      ]
+    }
+  }
+}
