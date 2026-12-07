@@ -234,7 +234,10 @@
       <h1>Alexa Productivity Hub</h1>
       <p class="subtitle">Tasks, notes, and voice simulation synced in real time</p>
     </div>
-    <span class="badge">POST /alexa</span>
+    <div style="display:flex;gap:0.5rem;align-items:center;">
+      <span class="badge">POST /alexa</span>
+      <button class="sm" onclick="document.getElementById('connectModal').style.display='flex'">Connect Alexa</button>
+    </div>
   </header>
 
   <div class="grid">
@@ -273,6 +276,20 @@
     </div>
     <div id="alexaOutput" class="alexa-response">Alexa response will appear here...</div>
   </section>
+
+  <div id="connectModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);backdrop-filter:blur(8px);align-items:center;justify-content:center;z-index:50;">
+    <div class="card" style="max-width:480px;width:90%;">
+      <h2>Connect Your Alexa Device</h2>
+      <p style="font-size:0.9rem;color:var(--muted);line-height:1.5;margin-bottom:1rem;">
+        1. Run <code>ngrok http 3000</code> in Terminal.<br/>
+        2. Open the <strong>Alexa Developer Console</strong> &rarr; Create Custom Skill.<br/>
+        3. Import <code>skill-package/interactionModels/custom/en-US.json</code>.<br/>
+        4. Set Endpoint to HTTPS: <code>https://&lt;your-ngrok-url&gt;/alexa</code>.<br/>
+        5. Say <em>"Alexa, open productivity hub"</em> on your Echo!
+      </p>
+      <button onclick="document.getElementById('connectModal').style.display='none'">Done</button>
+    </div>
+  </div>
 
   <script>
     async function loadData() {
