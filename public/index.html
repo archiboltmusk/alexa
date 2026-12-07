@@ -261,6 +261,19 @@
   </div>
 
   <section class="card simulator">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <h2 style="margin:0;">JARVIS Assistant</h2>
+      <button class="sm" onclick="getBriefing()">Morning Briefing</button>
+    </div>
+    <div class="input-row">
+      <input id="jarvisInput" type="text" placeholder="Ask JARVIS (e.g. 'open Safari', 'mute my Mac', 'what should I focus on?')" />
+      <button onclick="askJarvis()">Ask</button>
+      <button class="done" onclick="startVoice()">Mic</button>
+    </div>
+    <div id="jarvisOutput" class="alexa-response">JARVIS is standing by...</div>
+  </section>
+
+  <section class="card simulator">
     <h2>Alexa Voice Simulator</h2>
     <div class="input-row">
       <select id="simIntent">
@@ -392,6 +405,51 @@
       const ssml = data?.response?.outputSpeech?.ssml || 'No speech returned';
       document.getElementById('alexaOutput').textContent = ssml.replace(/<[^>]+>/g, '');
       loadData();
+    }
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+      }
+    }
+
+    async function askJarvis() {
+      const input = document.getElementById('jarvisInput');
+      const prompt = input.value.trim();
+      if (!prompt) return;
+      const res = await fetch('/api/jarvis', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt })
+      });
+      const data = await res.json();
+      document.getElementById('jarvisOutput').textContent = data.reply;
+      speakText(data.reply);
+      input.value = '';
+      loadData();
+    }
+
+    async function getBriefing() {
+      const res = await fetch('/api/briefing');
+      const data = await res.json();
+      document.getElementById('jarvisOutput').textContent = data.briefing;
+      speakText(data.briefing);
+    }
+
+    function startVoice() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        document.getElementById('jarvisOutput').textContent = 'Speech recognition is not supported in this browser.';
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.onresult = event => {
+        document.getElementById('jarvisInput').value = event.results[0][0].transcript;
+        askJarvis();
+      };
+      recognition.start();
     }
 
     function escapeHtml(str) {

@@ -3,6 +3,7 @@ const path = require('path');
 const { ExpressAdapter } = require('ask-sdk-express-adapter');
 const { skill } = require('./src/alexaSkill');
 const store = require('./src/store');
+const jarvis = require('./src/jarvisBrain');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -55,6 +56,17 @@ app.delete('/api/notes/:id', (req, res) => {
   const ok = store.deleteNote(req.params.id);
   if (!ok) return res.status(404).json({ error: 'Note not found' });
   res.status(204).end();
+});
+
+// JARVIS AI & macOS Control endpoints
+app.get('/api/briefing', (req, res) => {
+  res.json({ briefing: jarvis.buildBriefing() });
+});
+
+app.post('/api/jarvis', async (req, res) => {
+  const { prompt } = req.body;
+  const result = await jarvis.askJarvis(prompt);
+  res.json(result);
 });
 
 if (require.main === module) {
