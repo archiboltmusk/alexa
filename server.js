@@ -63,6 +63,12 @@ app.get('/api/briefing', (req, res) => {
   res.json({ briefing: jarvis.buildBriefing() });
 });
 
+app.get('/api/bath-time', async (req, res) => {
+  const { lat, lon } = req.query;
+  const advice = await jarvis.getBestBathTime(lat, lon);
+  res.json({ advice });
+});
+
 app.post('/api/jarvis', async (req, res) => {
   const { prompt } = req.body;
   const result = await jarvis.askJarvis(prompt);

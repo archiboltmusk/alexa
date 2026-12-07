@@ -25,6 +25,10 @@ async function askJarvis(prompt) {
   const lower = text.toLowerCase();
 
   // Direct macOS control commands
+  if (lower.includes('bath') || lower.includes('shower')) {
+    const bathAdvice = await getBestBathTime();
+    return { reply: bathAdvice, action: 'bath_time' };
+  }
   if (lower.startsWith('open ')) {
     const appName = text.slice(5).trim();
     try {
@@ -91,4 +95,40 @@ async function askJarvis(prompt) {
   };
 }
 
-module.exports = { askJarvis, buildBriefing };
+async function getBestBathTime(lat = 28.6139, lon = 77.2090) {
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m&timezone=auto&forecast_days=1`;
+    const res = await fetch(url);
+    const data = await res.json();
+    const times = data?.hourly?.time || [];
+    const temps = data?.hourly?.temperature_2m || [];
+
+    if (times.length === 0) {
+      return 'I could not fetch local weather right now, but late afternoon is usually warmest for a bath.';
+    }
+
+    const nowHour = new Date().getHours();
+    let bestIdx = -1;
+    let bestTemp = -Infinity;
+
+    for (let i = 0; i < times.length; i++) {
+      const hour = new Date(times[i]).getHours();
+      if (hour >= nowHour && temps[i] > bestTemp) {
+        bestTemp = temps[i];
+        bestIdx = i;
+      }
+    }
+
+    if (bestIdx === -1) {
+      bestIdx = temps.indexOf(Math.max(...temps));
+      bestTemp = temps[bestIdx];
+    }
+
+    const bestTime = new Date(times[bestIdx]).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    return `Based on local weather, the best time to take a bath today is around ${bestTime} when it's warmest at ${bestTemp}°C.`;
+  } catch (err) {
+    return 'Unable to reach weather service right now. Aim for the warmest part of the afternoon.';
+  }
+}
+
+module.exports = { askJarvis, buildBriefing, getBestBathTime };
