@@ -49,4 +49,30 @@ async function notify(title, message) {
   return 'Notification sent.';
 }
 
-module.exports = { openApp, setMute, notify, ALLOWED_APPS };
+async function getTodayEvents() {
+  if (process.platform !== 'darwin') return [];
+  try {
+    const script = `
+      tell application "Calendar"
+        set todayStart to (current date)
+        set hours of todayStart to 0
+        set minutes of todayStart to 0
+        set seconds of todayStart to 0
+        set todayEnd to todayStart + (1 * days)
+        set eventList to {}
+        repeat with cal in calendars
+          repeat with ev in (events of cal whose start date >= todayStart and start date < todayEnd)
+            set end of eventList to (summary of ev & " at " & time string of start date of ev)
+          end repeat
+        end repeat
+        return eventList as string
+      end tell
+    `;
+    const out = await runOsascript(script);
+    return out ? out.split(', ').filter(Boolean) : [];
+  } catch {
+    return [];
+  }
+}
+
+module.exports = { openApp, setMute, notify, getTodayEvents, ALLOWED_APPS };

@@ -24,7 +24,23 @@ async function askJarvis(prompt) {
 
   const lower = text.toLowerCase();
 
-  // Direct macOS control commands
+  // Direct macOS control & JARVIS scenes
+  if (lower.includes('focus mode')) {
+    await macControl.setMute(true);
+    await macControl.notify('JARVIS Focus Mode', 'Mac muted. Time to lock in.');
+    return { reply: 'Focus mode activated. Mac audio muted and notifications silenced.', action: 'scene_focus' };
+  }
+  if (lower.includes('goodnight') || lower.includes('sleep mode')) {
+    await macControl.setMute(true);
+    return { reply: 'Goodnight. Mac muted. Rest well and I will brief you in the morning.', action: 'scene_goodnight' };
+  }
+  if (lower.includes('calendar') || lower.includes('schedule') || lower.includes('events')) {
+    const events = await macControl.getTodayEvents();
+    const reply = events.length
+      ? `Today's schedule: ${events.join('; ')}.`
+      : 'Your macOS Calendar is clear for today.';
+    return { reply, action: 'calendar' };
+  }
   if (lower.includes('bath') || lower.includes('shower')) {
     const bathAdvice = await getBestBathTime();
     return { reply: bathAdvice, action: 'bath_time' };

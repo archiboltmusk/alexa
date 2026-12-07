@@ -4,6 +4,7 @@ const { ExpressAdapter } = require('ask-sdk-express-adapter');
 const { skill } = require('./src/alexaSkill');
 const store = require('./src/store');
 const jarvis = require('./src/jarvisBrain');
+const { startProactiveLoop } = require('./src/proactive');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -76,6 +77,7 @@ app.post('/api/jarvis', async (req, res) => {
 });
 
 if (require.main === module) {
+  startProactiveLoop();
   app.listen(PORT, () => {
     console.log(`Alexa Productivity App running at http://localhost:${PORT}`);
     console.log(`Alexa Skill Webhook: http://localhost:${PORT}/alexa`);
