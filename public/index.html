@@ -413,7 +413,16 @@
     function speakText(text) {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+        const utterance = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices();
+        const jarvisVoice =
+          voices.find(v => /daniel|arthur|oliver|google uk english male/i.test(v.name)) ||
+          voices.find(v => v.lang === 'en-GB') ||
+          voices[0];
+        if (jarvisVoice) utterance.voice = jarvisVoice;
+        utterance.rate = 0.96;
+        utterance.pitch = 0.92;
+        window.speechSynthesis.speak(utterance);
       }
     }
 
