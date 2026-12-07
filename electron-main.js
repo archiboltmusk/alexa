@@ -10,6 +10,8 @@ function createWindow() {
     width: 1120,
     height: 760,
     title: 'Alexa Productivity Hub',
+    titleBarStyle: 'hiddenInset',
+    trafficLightPosition: { x: 16, y: 16 },
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true
