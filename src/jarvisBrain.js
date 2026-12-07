@@ -47,6 +47,35 @@ async function askJarvis(prompt) {
     return { reply: result, action: 'mac_unmute' };
   }
 
+  // If Ollama is running locally (100% free & offline), use it
+  const ollamaModel = process.env.OLLAMA_MODEL || 'llama3.2';
+  try {
+    const pending = store.listTasks(false).map(t => t.title);
+    const notes = store.listNotes().map(n => n.text);
+    const systemContext =
+      `You are JARVIS, a concise, helpful personal AI assistant. ` +
+      `Pending tasks: ${JSON.stringify(pending)}. Notes: ${JSON.stringify(notes)}. ` +
+      `Reply in 1-3 short, spoken-friendly sentences.`;
+
+    const res = await fetch('http://127.0.0.1:11434/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: ollamaModel,
+        prompt: `${systemContext}\n\nUser: ${text}`,
+        stream: false
+      })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.response?.trim()) {
+        return { reply: data.response.trim(), action: 'ollama' };
+      }
+    }
+  } catch {
+    // Ollama not running; fall through to Gemini or local fallback
+  }
+
   // If GEMINI_API_KEY is configured, use Gemini for natural reasoning
   const apiKey = process.env.GEMINI_API_KEY;
   if (apiKey) {
